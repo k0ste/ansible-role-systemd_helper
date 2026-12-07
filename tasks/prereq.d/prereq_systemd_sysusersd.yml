@@ -25,7 +25,7 @@
   when:
     - "lookup('ansible.builtin.vars', 'systemd_sysusers_exclude_create',
       default='') not in ['', [], '[]', None]"
-    - "hostvars[inventory_hostname]['systemd_modules_load'] |
+    - "hostvars[inventory_hostname]['systemd_sysusers'] |
        community.general.json_query(lookup('ansible.builtin.vars',
       'systemd_sysusers_drop_exists', default='')) == 'true'"
   vars:
